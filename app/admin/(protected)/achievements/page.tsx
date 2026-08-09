@@ -73,7 +73,7 @@ export default async function AdminAchievementsPage() {
                         </div>
                       )}
                     </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
+                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
                       {achievement.date || "—"}
                     </TableCell>
                     <TableCell className="text-right">

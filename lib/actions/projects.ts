@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { createAdminClient } from "@/lib/supabase/admin";
+import { isAdminUser } from "@/lib/actions/auth";
 
 export type ProjectFormState = {
   error?: string;
@@ -24,6 +25,10 @@ export async function createProject(
   _prevState: ProjectFormState,
   formData: FormData
 ): Promise<ProjectFormState> {
+  if (!(await isAdminUser())) {
+    return { error: "Unauthorized" };
+  }
+
   const title = formData.get("title");
   if (!title || typeof title !== "string" || !title.trim()) {
     return { error: "Title is required." };
@@ -56,6 +61,10 @@ export async function updateProject(
   _prevState: ProjectFormState,
   formData: FormData
 ): Promise<ProjectFormState> {
+  if (!(await isAdminUser())) {
+    return { error: "Unauthorized" };
+  }
+
   const title = formData.get("title");
   if (!title || typeof title !== "string" || !title.trim()) {
     return { error: "Title is required." };
@@ -87,6 +96,10 @@ export async function updateProject(
 }
 
 export async function deleteProject(id: string): Promise<ProjectFormState> {
+  if (!(await isAdminUser())) {
+    return { error: "Unauthorized" };
+  }
+
   const supabase = createAdminClient();
   const { error } = await supabase.from("projects").delete().eq("id", id);
 

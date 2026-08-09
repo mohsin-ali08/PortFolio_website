@@ -19,12 +19,14 @@ export default async function AdminProtectedLayout({
     redirect("/admin/login");
   }
 
+  const email = user.email ?? "";
+
   return (
-    <div className="min-h-screen">
-      <AdminMobileNav />
+    <div className="admin-theme min-h-screen overflow-x-clip">
+      <AdminMobileNav email={email} />
       <div className="flex">
-        <div className="sticky top-0 hidden h-screen lg:block">
-          <AdminSidebar email={user.email ?? ""} />
+        <div className="sticky top-14 z-30 hidden h-[calc(100vh-3.5rem)] shrink-0 md:block lg:top-0 lg:h-screen">
+          <AdminSidebar email={email} />
         </div>
         <main className="min-w-0 flex-1">{children}</main>
       </div>

@@ -352,3 +352,248 @@
     background: hsl(45 100% 72%);
   }
 }
+
+/*
+ * Admin panel theme — clean, light Apple.com-inspired style.
+ * Scoped to .admin-theme so the public site (dark gold theme) is
+ * completely unaffected. The admin panel is ALWAYS light regardless
+ * of the OS / next-themes dark mode.
+ */
+.admin-theme,
+.dark .admin-theme {
+  --background: 240 28% 96%;
+  --foreground: 240 3% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 3% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 3% 12%;
+  --primary: 210 100% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 94%;
+  --secondary-foreground: 240 3% 15%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 48%;
+  --accent: 0 0% 94%;
+  --accent-foreground: 240 3% 15%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 88%;
+  --input: 0 0% 88%;
+  --ring: 210 100% 45%;
+
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+body:has(.admin-theme) {
+  background-color: hsl(240 28% 96%);
+}
+
+/* ---- Typography ---- */
+.admin-theme h1,
+.admin-theme h2,
+.admin-theme h3,
+.admin-theme h4,
+.admin-theme h5,
+.admin-theme h6 {
+  letter-spacing: -0.3px;
+}
+
+.admin-theme .text-section-title {
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.admin-theme .gold-underline::after {
+  display: none;
+}
+
+.admin-theme .font-medium,
+.admin-theme .font-bold {
+  font-weight: 400;
+}
+
+.admin-theme .text-sm {
+  font-size: 0.9375rem;
+}
+
+.admin-theme .text-xs {
+  font-size: 0.8125rem;
+}
+
+/* ---- Surfaces ---- */
+.admin-theme .rounded-md,
+.admin-theme .rounded-lg {
+  border-radius: 0.75rem;
+}
+
+.admin-theme .rounded-xl,
+.admin-theme .rounded-2xl {
+  border-radius: 1.125rem;
+}
+
+.admin-theme .border-dashed {
+  border-style: solid;
+}
+
+.admin-theme .shadow-sm,
+.admin-theme .shadow {
+  box-shadow: none !important;
+}
+
+/* ---- Labels ---- */
+.admin-theme label {
+  font-size: 0.875rem !important;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ---- Form controls ---- */
+.admin-theme input:not(.bg-transparent):not(.hidden) {
+  height: auto;
+  min-height: 2.75rem;
+  padding: 0.6875rem 1rem;
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.admin-theme textarea {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.admin-theme input:focus-visible,
+.admin-theme textarea:focus-visible {
+  --tw-ring-offset-width: 0px;
+}
+
+/* ---- Buttons (hook classes added in components/ui/button.tsx) ---- */
+.admin-theme .app-btn {
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: none !important;
+  transition-duration: 150ms;
+  transition-property: transform, background-color, border-color, color;
+}
+
+.admin-theme .app-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.admin-theme .app-btn:focus-visible {
+  --tw-ring-offset-width: 0px;
+}
+
+.admin-theme .app-btn:not(.w-10) {
+  height: auto;
+  min-height: 2.75rem;
+  padding: 0.6875rem 1.375rem;
+}
+
+.admin-theme .app-btn.w-10 {
+  padding: 0;
+}
+
+.admin-theme .app-btn-primary {
+  background-color: hsl(210 100% 40%);
+  border-color: hsl(210 100% 40%);
+  color: hsl(0 0% 100%);
+}
+
+.admin-theme .app-btn-primary:hover:not(:disabled) {
+  background-color: hsl(210 100% 45%);
+  border-color: hsl(210 100% 45%);
+}
+
+.admin-theme .app-btn-outline {
+  background-color: transparent;
+  border-color: hsl(210 100% 40%);
+  color: hsl(210 100% 40%);
+}
+
+.admin-theme .app-btn-outline:hover:not(:disabled) {
+  background-color: hsl(210 100% 97%);
+  border-color: hsl(210 100% 45%);
+  color: hsl(210 100% 45%);
+}
+
+.admin-theme .app-btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: hsl(var(--muted-foreground));
+}
+
+.admin-theme .app-btn-ghost:hover:not(:disabled) {
+  background-color: hsl(0 0% 94%);
+  color: hsl(var(--foreground));
+}
+
+.admin-theme .app-btn-ghost.text-destructive {
+  color: hsl(var(--destructive));
+}
+
+.admin-theme .app-btn-ghost.text-destructive:hover:not(:disabled) {
+  background-color: hsl(0 84% 96%);
+  color: hsl(var(--destructive));
+}
+
+.admin-theme .app-btn-destructive {
+  background-color: hsl(var(--destructive));
+  border-color: hsl(var(--destructive));
+  color: hsl(0 0% 100%);
+}
+
+.admin-theme .app-btn-destructive:hover:not(:disabled) {
+  background-color: hsl(0 72% 54%);
+  border-color: hsl(0 72% 54%);
+}
+
+/* ---- Tables ---- */
+.admin-theme thead th {
+  padding-inline: 1.25rem;
+  padding-block: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+
+.admin-theme tbody td {
+  padding: 1.125rem 1.25rem;
+}
+
+.admin-theme tr {
+  border-bottom-color: hsl(0 0% 94%);
+}
+
+.admin-theme tbody tr:hover {
+  background-color: hsl(0 0% 97%);
+}
+
+/* ---- Dialog (portaled, admin-only) ---- */
+.admin-theme [role="alertdialog"],
+.admin-theme[role="alertdialog"] {
+  border-radius: 1.125rem;
+  padding: 1.5rem;
+  background-color: hsl(var(--card));
+  border-color: hsl(var(--border));
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ---- Toasts ---- */
+.admin-theme [data-sonner-toast] {
+  background-color: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.875rem;
+  box-shadow: none !important;
+}
+
+.admin-theme [data-sonner-toast] [data-description],
+.admin-theme [data-sonner-toast] [data-title] {
+  color: hsl(var(--foreground));
+}

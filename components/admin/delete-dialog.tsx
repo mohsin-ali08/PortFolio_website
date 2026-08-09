@@ -50,7 +50,7 @@ export function DeleteDialog({ itemName, onDelete }: DeleteDialogProps) {
           <span className="sr-only">Delete {itemName}</span>
         </Button>
       </AlertDialogTrigger>
-      <AlertDialogContent>
+      <AlertDialogContent className="admin-theme">
         <AlertDialogHeader>
           <AlertDialogTitle>Are you sure you want to delete this {itemName.toLowerCase()}?</AlertDialogTitle>
           <AlertDialogDescription>
@@ -65,7 +65,7 @@ export function DeleteDialog({ itemName, onDelete }: DeleteDialogProps) {
               e.preventDefault();
               handleDelete();
             }}
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            variant="destructive"
             disabled={loading}
           >
             {loading ? (

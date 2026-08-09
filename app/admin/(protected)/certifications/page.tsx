@@ -74,10 +74,10 @@ export default async function AdminCertificationsPage() {
                         </div>
                       )}
                     </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
+                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
                       {certification.issuer || "—"}
                     </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
+                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
                       {certification.date || "—"}
                     </TableCell>
                     <TableCell className="text-right">

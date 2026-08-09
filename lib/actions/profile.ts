@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { createAdminClient } from "@/lib/supabase/admin";
+import { isAdminUser } from "@/lib/actions/auth";
 
 export type ProfileFormState = {
   error?: string;
@@ -20,6 +21,10 @@ export async function updateProfile(
   _prevState: ProfileFormState,
   formData: FormData
 ): Promise<ProfileFormState> {
+  if (!(await isAdminUser())) {
+    return { error: "Unauthorized" };
+  }
+
   const name = formData.get("name");
   if (!name || typeof name !== "string" || !name.trim()) {
     return { error: "Name is required." };

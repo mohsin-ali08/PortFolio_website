@@ -89,14 +89,14 @@ export default async function AdminProjectsPage() {
                         )}
                       </div>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="whitespace-nowrap">
                       {project.featured ? (
                         <Badge>Featured</Badge>
                       ) : (
                         <span className="text-xs text-muted-foreground">—</span>
                       )}
                     </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
+                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
                       {project.sort_order}
                     </TableCell>
                     <TableCell className="text-right">

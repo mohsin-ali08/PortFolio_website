@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { createAdminClient } from "@/lib/supabase/admin";
+import { isAdminUser } from "@/lib/actions/auth";
 
 export type CertificationFormState = {
   error?: string;
@@ -12,6 +13,10 @@ export async function createCertification(
   _prevState: CertificationFormState,
   formData: FormData
 ): Promise<CertificationFormState> {
+  if (!(await isAdminUser())) {
+    return { error: "Unauthorized" };
+  }
+
   const title = formData.get("title");
   if (!title || typeof title !== "string" || !title.trim()) {
     return { error: "Title is required." };
@@ -39,6 +44,10 @@ export async function updateCertification(
   _prevState: CertificationFormState,
   formData: FormData
 ): Promise<CertificationFormState> {
+  if (!(await isAdminUser())) {
+    return { error: "Unauthorized" };
+  }
+
   const title = formData.get("title");
   if (!title || typeof title !== "string" || !title.trim()) {
     return { error: "Title is required." };
@@ -67,6 +76,10 @@ export async function updateCertification(
 export async function deleteCertification(
   id: string
 ): Promise<CertificationFormState> {
+  if (!(await isAdminUser())) {
+    return { error: "Unauthorized" };
+  }
+
   const supabase = createAdminClient();
   const { error } = await supabase
     .from("certifications")
