@@ -1,30 +1,64 @@
 # Portfolio
 
-A modern portfolio site built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and Supabase (Auth + Database + Storage).
+A modern, fully responsive personal portfolio website built with Next.js and Supabase.
 
-## Getting Started
+## 📖 About
+
+This is a clean, feature-rich portfolio site that showcases my projects, skills, achievements, and certifications. It includes a custom admin panel for managing content through a full CRUD interface, a polished dark/light theme, and smooth animations — all backed by Supabase for authentication, database, and file storage.
+
+## ✨ Features
+
+- **Fully responsive** — works beautifully on mobile, tablet, and desktop
+- **Dark / light theme** — toggleable via `next-themes`, persists across visits
+- **Admin panel** at `/admin` — password-protected with Supabase Auth
+- **Full CRUD** for projects, achievements, certifications, and profile
+- **Image uploads** to Supabase Storage
+- **Smooth animations** with Framer Motion
+- **Resume download** from the profile section
+- **SEO-friendly** server components and static rendering
+- **Custom 404 & offline pages** matching the site theme
+- **Live search / filtering** on projects
+
+## 🛠 Tech Stack
+
+- [Next.js](https://nextjs.org) 14 (App Router) + TypeScript
+- [Tailwind CSS](https://tailwindcss.com)
+- [shadcn/ui](https://ui.shadcn.com)
+- [Framer Motion](https://www.framer.com/motion/) (`motion`)
+- [Supabase](https://supabase.com) — Auth, Database, Storage
+- [next-themes](https://github.com/pacocoursey/next-themes) for theming
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
 - Node.js 20+
 - npm
-- A Supabase project (free tier works)
-- An admin user created in Supabase Authentication (via the dashboard)
+- A [Supabase](https://supabase.com) project (free tier works)
 
 ### Setup
 
-1. Install dependencies:
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/mohsin-ali08/PortFolio_website.git
+   cd PortFolio_website
+   ```
+
+2. **Install dependencies**
 
    ```bash
    npm install
    ```
 
-2. Create a `.env.local` file in the project root with the following variables:
+3. **Set up environment variables**
+
+   Create a `.env.local` file in the project root:
 
    ```env
-   NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-   SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+   NEXT_PUBLIC_SUPABASE_URL=
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=
+   SUPABASE_SERVICE_ROLE_KEY=
    ```
 
    | Variable                      | Where to find it                                                                 |
@@ -33,9 +67,9 @@ A modern portfolio site built with Next.js, TypeScript, Tailwind CSS, shadcn/ui,
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase Dashboard → Project Settings → API → Publishable / anon key           |
    | `SUPABASE_SERVICE_ROLE_KEY`   | Supabase Dashboard → Project Settings → API → Service role key (secret)          |
 
-   > **Security:** `.env.local` is already in `.gitignore` — never commit it. The service role key bypasses Row Level Security, so it must only ever be used server-side.
+   > **Security:** `.env.local` is gitignored — never commit it. The service role key bypasses Row Level Security and must only ever be used server-side.
 
-3. Run the development server:
+4. **Run the development server**
 
    ```bash
    npm run dev
@@ -43,108 +77,35 @@ A modern portfolio site built with Next.js, TypeScript, Tailwind CSS, shadcn/ui,
 
    Open [http://localhost:3000](http://localhost:3000).
 
-## Database Setup
+### Database Setup
 
-Create the following tables in your Supabase project (SQL Editor):
+Run the SQL in [`docs` / the SQL editor](https://supabase.com/dashboard) to create the `profile`, `projects`, `achievements`, and `certifications` tables, plus a public Storage bucket `portfolio-images`. See the previous README section in your Supabase setup notes, or recreate via the Supabase dashboard.
 
-```sql
-create table if not exists profile (
-  id uuid primary key default gen_random_uuid(),
-  name text not null,
-  tagline text,
-  bio text,
-  location text,
-  email text,
-  phone text,
-  github_url text,
-  linkedin_url text,
-  resume_url text,
-  skills jsonb default '[]'::jsonb
-);
+## 📂 Folder Structure
 
-create table if not exists projects (
-  id uuid primary key default gen_random_uuid(),
-  title text not null,
-  description text,
-  tech_stack jsonb default '[]'::jsonb,
-  image_url text,
-  live_url text,
-  github_url text,
-  featured boolean default false,
-  sort_order integer default 0,
-  created_at timestamptz default now()
-);
-
-create table if not exists achievements (
-  id uuid primary key default gen_random_uuid(),
-  title text not null,
-  description text,
-  date text,
-  created_at timestamptz default now()
-);
-
-create table if not exists certifications (
-  id uuid primary key default gen_random_uuid(),
-  title text not null,
-  issuer text,
-  date text,
-  credential_url text,
-  created_at timestamptz default now()
-);
+```
+├── app/              # App Router pages & routes
+│   ├── (site)/       # Public pages (home, about, projects, contact)
+│   ├── admin/        # Admin panel (protected) + login
+│   └── offline/      # Offline page
+├── components/       # UI, layout, and section components
+│   ├── admin/        # Admin panel components
+│   ├── sections/     # Page section components
+│   ├── skeleton/     # Loading skeletons
+│   └── ui/           # shadcn/ui components
+├── lib/              # Supabase clients, data access, and types
+└── public/           # Static assets (icons, resume, images)
 ```
 
-## Admin Panel
+## 🔗 Live Demo
 
-- Login at `/admin/login` (uses Supabase Auth — email + password).
-- Create your admin user in **Supabase Dashboard → Authentication → Users → Add user**.
-- Admin routes (`/admin/*`) are protected by `middleware.ts`.
+Add your live URL here after deploying:
 
-## Image Uploads
+**[https://your-portfolio.vercel.app](https://your-portfolio.vercel.app)**
 
-The project form uploads images to a Supabase Storage bucket named **`portfolio-images`**.
+## 👤 Author
 
-Create the bucket in **Supabase Dashboard → Storage → New bucket**:
+**Mohsin Ali**
 
-- Name: `portfolio-images`
-- Public bucket: **On**
-
-Then run the following policies in **Supabase Dashboard → SQL Editor** so the admin can upload images:
-
-```sql
--- Allow authenticated users to upload files
-create policy "Allow authenticated uploads to portfolio-images"
-on storage.objects for insert
-to authenticated
-with check (bucket_id = 'portfolio-images');
-
--- Allow authenticated users to update files
-create policy "Allow authenticated updates to portfolio-images"
-on storage.objects for update
-to authenticated
-using (bucket_id = 'portfolio-images');
-
--- Allow authenticated users to delete files
-create policy "Allow authenticated deletes to portfolio-images"
-on storage.objects for delete
-to authenticated
-using (bucket_id = 'portfolio-images');
-
--- Allow anyone to read files
-create policy "Allow public reads from portfolio-images"
-on storage.objects for select
-to public
-using (bucket_id = 'portfolio-images');
-```
-
-## Scripts
-
-```bash
-npm run dev      # development server
-npm run build    # production build
-npm run start    # start production server
-npm run lint     # run ESLint
-```
-
-## Deployment
-
-Deploy to Vercel or any Node.js host. Set the same environment variables in your hosting platform's settings (Vercel → Project → Settings → Environment Variables).
+- GitHub: [github.com/mohsin-ali08](https://github.com/mohsin-ali08)
+- LinkedIn: [linkedin.com/in/mohsin-ali08](https://linkedin.com/in/mohsin-ali08)
