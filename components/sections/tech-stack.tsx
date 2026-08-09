@@ -62,7 +62,7 @@ export function TechStack({ skills }: { skills: string[] }) {
               key={skill}
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
-              className="flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:border-primary/40"
+              className="flex max-w-full min-w-0 items-center gap-2 break-words rounded-full border border-border/70 bg-card/60 px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:border-primary/40"
             >
               <Icon className="size-4 text-primary" />
               {skill}

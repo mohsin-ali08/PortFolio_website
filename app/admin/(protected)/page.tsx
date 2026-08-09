@@ -39,7 +39,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <h1 className="text-section-title">Welcome back, {user?.email}</h1>
+      <h1 className="break-words text-section-title">Welcome back, {user?.email}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
         This is your portfolio dashboard. Use the sections below to manage the
         content displayed on your site.

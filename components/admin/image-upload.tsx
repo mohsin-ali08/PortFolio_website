@@ -96,11 +96,12 @@ export function ImageUpload({ value, onChange }: ImageUploadProps) {
           )}
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
           <Button
             type="button"
             variant="outline"
             size="sm"
+            className="w-fit"
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
           >
@@ -116,7 +117,7 @@ export function ImageUpload({ value, onChange }: ImageUploadProps) {
               </>
             )}
           </Button>
-          <p className="max-w-[12rem] text-xs text-muted-foreground">
+          <p className="max-w-[12rem] break-words text-xs text-muted-foreground">
             PNG, JPG, or WebP. Max 5MB. Stored in the{" "}
             <code className="rounded bg-muted px-1">portfolio-images</code>{" "}
             bucket.

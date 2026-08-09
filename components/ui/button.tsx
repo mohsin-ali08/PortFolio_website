@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         default:
           "border border-primary/30 bg-card text-primary shadow-sm transition-colors hover:border-primary/50 hover:bg-primary/10",
-        gold: "bg-gold-gradient border border-transparent text-background shadow-sm transition-all hover:shadow-md hover:brightness-110",
+        gold: "bg-gold-gradient border border-transparent text-[hsl(0_0%_7%)] shadow-sm transition-all hover:shadow-md hover:brightness-110",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:

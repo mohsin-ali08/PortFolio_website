@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ComponentType } from "react";
+import Image from "next/image";
 import { ChevronDown, Mail, MapPin, Phone } from "lucide-react";
 
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
@@ -16,47 +17,40 @@ interface ContactItem {
   icon: IconType;
 }
 
-function getInitials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
+const FALLBACK = {
+  name: "Mohsin Ali",
+  tagline: "Frontend Developer",
+  email: "mohsinalisurhio08@gmail.com",
+  phone: "0313-7473514",
+  location: "Karachi, Pakistan",
+};
 
 export function ProfileSidebar({ profile }: { profile: Profile | null }) {
   const [open, setOpen] = useState(false);
 
-  const name = profile?.name ?? "Mohsin Ali";
-  const tagline = profile?.tagline ?? "Frontend Developer";
+  const name = (profile?.name ?? FALLBACK.name).toUpperCase();
+  const tagline = profile?.tagline ?? FALLBACK.tagline;
 
-  const contacts: ContactItem[] = [];
-  if (profile?.email) {
-    contacts.push({
+  const contacts: ContactItem[] = [
+    {
       label: "Email",
-      value: profile.email,
-      href: `mailto:${profile.email}`,
+      value: profile?.email ?? FALLBACK.email,
+      href: `mailto:${profile?.email ?? FALLBACK.email}`,
       icon: Mail,
-    });
-  }
-  if (profile?.phone) {
-    contacts.push({
+    },
+    {
       label: "Phone",
-      value: profile.phone,
-      href: `tel:${profile.phone.replace(/[^+\d]/g, "")}`,
+      value: profile?.phone ?? FALLBACK.phone,
+      href: `tel:${(profile?.phone ?? FALLBACK.phone).replace(/[^+\d]/g, "")}`,
       icon: Phone,
-    });
-  }
-  if (profile?.location) {
-    contacts.push({
+    },
+    {
       label: "Location",
-      value: profile.location,
+      value: profile?.location ?? FALLBACK.location,
       href: "#",
       icon: MapPin,
-    });
-  }
+    },
+  ];
 
   const socials = (
     [
@@ -67,76 +61,97 @@ export function ProfileSidebar({ profile }: { profile: Profile | null }) {
     (s): s is { label: string; href: string; icon: IconType } => Boolean(s.href)
   );
 
-  const hasDetails = contacts.length > 0 || socials.length > 0;
-
   return (
-    <aside className="card-surface lg:sticky lg:top-24">
-      <div className="flex items-center gap-4 p-5">
-        <div className="bg-gold-gradient flex size-14 shrink-0 items-center justify-center rounded-full text-lg font-bold text-background shadow-lg shadow-black/30">
-          {getInitials(name)}
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-lg font-bold">{name}</p>
-          <p className="mt-0.5 truncate text-sm font-medium text-primary">
+    <aside className="card-surface relative overflow-hidden lg:sticky lg:top-24">
+      <div className="flex items-center gap-4 p-5 sm:gap-6 sm:p-6 lg:flex-col lg:gap-5 lg:text-center">
+        <figure className="frame-gradient shrink-0 rounded-[20px] p-1 ring-1 ring-border/60 sm:rounded-[30px]">
+          <Image
+            src="/my-avatar.png"
+            alt={`${name} avatar`}
+            width={150}
+            height={150}
+            className="h-20 w-20 rounded-[16px] object-cover sm:h-[110px] sm:w-[110px] lg:h-[140px] lg:w-[140px] lg:rounded-[24px]"
+          />
+        </figure>
+
+        <div className="min-w-0 flex-1 lg:flex-none">
+          <h1 className="break-words text-lg font-medium tracking-tight text-foreground sm:text-xl lg:text-2xl">
+            {name}
+          </h1>
+          <p className="mt-2 w-fit max-w-full break-words rounded-lg bg-secondary px-3 py-1 text-[11px] font-light uppercase tracking-wider text-foreground lg:mx-auto lg:text-center">
             {tagline}
           </p>
         </div>
-        {hasDetails && (
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Hide contact details" : "Show contact details"}
-            className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary lg:hidden"
-          >
-            <ChevronDown
-              className={cn(
-                "size-4 transition-transform",
-                open && "rotate-180"
-              )}
-            />
-          </button>
-        )}
       </div>
+
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-label={open ? "Hide contact details" : "Show contact details"}
+        className="frame-gradient absolute right-0 top-0 z-10 flex items-center gap-1.5 rounded-tr-2xl rounded-bl-2xl border border-border/60 px-3 py-2.5 text-[11px] font-medium text-primary shadow-lg shadow-black/20 transition-colors hover:brightness-125 sm:px-4 lg:hidden"
+      >
+        <span className="hidden sm:inline">Show Contacts</span>
+        <ChevronDown
+          className={cn(
+            "size-4 transition-transform sm:hidden",
+            open && "rotate-180"
+          )}
+        />
+        <ChevronDown
+          className={cn(
+            "hidden size-3.5 transition-transform sm:inline",
+            open && "rotate-180"
+          )}
+        />
+      </button>
 
       <div
         className={cn(
-          "border-t border-border/60 px-5 pb-5 pt-4",
+          "px-5 pb-5 sm:px-6 sm:pb-6",
           !open && "hidden lg:block"
         )}
       >
-        {contacts.length > 0 && (
-          <ul className="space-y-3">
-            {contacts.map((item) => (
-              <li key={item.label}>
+        <div className="mb-4 h-px bg-border/60" />
+
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          {contacts.map((item) => (
+            <li key={item.label} className="flex min-w-0 items-center gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-background/40 text-primary">
+                <item.icon className="size-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                  {item.label}
+                </p>
                 <a
                   href={item.href}
-                  className="group flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  className="block truncate text-sm text-foreground/90 transition-colors hover:text-primary"
                 >
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-background/40 text-primary transition-colors group-hover:border-primary/50">
-                    <item.icon className="size-4" />
-                  </span>
-                  <span className="min-w-0 truncate">{item.value}</span>
+                  {item.value}
                 </a>
-              </li>
-            ))}
-          </ul>
-        )}
+              </div>
+            </li>
+          ))}
+        </ul>
 
         {socials.length > 0 && (
-          <div className="mt-4 flex items-center gap-3">
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="flex size-9 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-              >
-                <social.icon className="size-4" />
-              </a>
-            ))}
-          </div>
+          <>
+            <div className="mb-4 mt-4 h-px bg-border/60" />
+            <div className="flex items-center justify-start gap-3 lg:justify-center">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="flex size-9 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                >
+                  <social.icon className="size-4" />
+                </a>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </aside>

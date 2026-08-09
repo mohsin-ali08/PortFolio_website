@@ -30,18 +30,25 @@ export function ContactPreview({
             description="Add contact details to the profile table to see this section."
           />
         ) : (
-          <div className="card-surface p-10 text-center sm:p-14">
-            <h2 className="text-section-title">Let&apos;s work together</h2>
-            <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+          <div className="card-surface max-w-full overflow-hidden p-10 text-center sm:p-14">
+            <h2 className="break-words text-section-title">
+              Let&apos;s work together
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl break-words text-muted-foreground">
               Have a project in mind or just want to say hi? My inbox is always
               open — I&apos;ll get back to you as soon as I can.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               {email && (
-                <Button asChild size="lg" variant="gold">
+                <Button
+                  asChild
+                  size="lg"
+                  variant="gold"
+                  className="max-w-full whitespace-normal"
+                >
                   <a href={`mailto:${email}`}>
                     <Mail />
-                    {email}
+                    <span className="break-all">{email}</span>
                   </a>
                 </Button>
               )}

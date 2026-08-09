@@ -52,6 +52,12 @@
     @apply border-border;
   }
 
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -67,6 +73,34 @@
   h5,
   h6 {
     @apply font-semibold tracking-tight;
+  }
+
+  img,
+  video,
+  svg,
+  canvas,
+  iframe {
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  li,
+  a,
+  span,
+  small,
+  strong,
+  em,
+  blockquote,
+  td,
+  th {
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
   ::selection {
@@ -96,15 +130,45 @@
 }
 
 /*
- * Public site theme — dark near-black + warm gold accent.
+ * Public site theme — near-black + warm gold accent (dark) or
+ * warm white + gold accent (light).
  * Scoped to the public site layout so the admin panel keeps its own palette.
  */
 .site-theme {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 8%;
+  --primary: 40 90% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 45 70% 94%;
+  --secondary-foreground: 40 90% 30%;
+  --muted: 45 60% 95%;
+  --muted-foreground: 0 0% 42%;
+  --accent: 45 70% 94%;
+  --accent-foreground: 40 90% 30%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 88%;
+  --input: 0 0% 88%;
+  --ring: 40 90% 42%;
+  --radius: 1.25rem;
+
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.dark .site-theme {
   --background: 0 0% 7%;
   --foreground: 0 0% 98%;
-  --card: 240 2% 13%;
+  --card: 240 2% 12%;
   --card-foreground: 0 0% 98%;
-  --popover: 240 2% 13%;
+  --popover: 240 2% 12%;
   --popover-foreground: 0 0% 98%;
   --primary: 45 100% 72%;
   --primary-foreground: 0 0% 7%;
@@ -119,10 +183,13 @@
   --border: 0 0% 22%;
   --input: 0 0% 22%;
   --ring: 45 100% 72%;
-  --radius: 1rem;
+  --radius: 1.25rem;
 
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
 }
 
 .site-theme h1,
@@ -131,7 +198,14 @@
 .site-theme h4,
 .site-theme h5,
 .site-theme h6 {
-  color: hsl(0 0% 98%);
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+.site-theme p,
+.site-theme li,
+.site-theme a {
+  letter-spacing: 0.01em;
 }
 
 .site-theme ::selection {
@@ -159,7 +233,7 @@
     color: transparent;
   }
 
-  /* Short gold underline accent for headings */
+  /* Short gold underline accent for headings (vCard style) */
   .gold-underline {
     position: relative;
   }
@@ -167,10 +241,10 @@
   .gold-underline::after {
     content: "";
     display: block;
-    width: 40px;
+    width: 45px;
     height: 4px;
     margin-top: 0.6rem;
-    border-radius: 9999px;
+    border-radius: 3px;
     background-image: linear-gradient(
       90deg,
       hsl(45 100% 72%),
@@ -178,16 +252,27 @@
     );
   }
 
-  /* Card surface: dark charcoal → near-black subtle gradient */
+  /* Card surface: vCard layered gradient-border card */
   .card-surface {
-    border-radius: 16px;
-    border: 1px solid hsl(0 0% 22% / 0.7);
+    position: relative;
+    border-radius: 20px;
+    border: 1px solid hsl(0 0% 90%);
     background-image: linear-gradient(
       180deg,
-      hsl(240 2% 14%),
-      hsl(240 2% 9%)
+      hsl(45 70% 98%),
+      hsl(45 55% 93%)
     );
-    box-shadow: 0 10px 30px -12px hsl(0 0% 0% / 0.6);
+    box-shadow: -4px 8px 24px hsla(0 0% 0% / 0.06);
+  }
+
+  .dark .card-surface {
+    border: 1px solid hsl(0 0% 25% / 0.6);
+    background-image: linear-gradient(
+      180deg,
+      hsl(240 2% 15%),
+      hsl(240 2% 10%)
+    );
+    box-shadow: -4px 8px 24px hsla(0 0% 0% / 0.25);
   }
 
   .card-surface-hover {
@@ -198,15 +283,37 @@
   }
 
   .card-surface-hover:hover {
+    border-color: hsl(40 90% 40% / 0.5);
+    box-shadow: 0 14px 40px -14px hsl(40 90% 40% / 0.2);
+  }
+
+  .dark .card-surface-hover:hover {
     border-color: hsl(45 100% 72% / 0.45);
     box-shadow: 0 14px 40px -14px hsl(45 100% 72% / 0.18);
+  }
+
+  /* Avatar frame / mobile toggle chip: layered gradient border */
+  .frame-gradient {
+    background-image: linear-gradient(
+      135deg,
+      hsl(40 90% 85%),
+      hsl(40 90% 65%)
+    );
+  }
+
+  .dark .frame-gradient {
+    background-image: linear-gradient(
+      135deg,
+      hsl(240 1% 25%),
+      hsl(0 0% 19%)
+    );
   }
 }
 
 /* Custom scrollbar — large desktop */
 @media (min-width: 1250px) {
   .site-theme {
-    scrollbar-color: hsl(0 0% 30%) hsl(0 0% 7%);
+    scrollbar-color: hsl(0 0% 75%) hsl(0 0% 95%);
   }
 
   .site-theme ::-webkit-scrollbar {
@@ -215,16 +322,33 @@
   }
 
   .site-theme ::-webkit-scrollbar-track {
-    background: hsl(0 0% 7%);
+    background: hsl(0 0% 95%);
   }
 
   .site-theme ::-webkit-scrollbar-thumb {
-    background: hsl(0 0% 30%);
+    background: hsl(0 0% 75%);
     border-radius: 9999px;
-    border: 2px solid hsl(0 0% 7%);
+    border: 2px solid hsl(0 0% 95%);
   }
 
   .site-theme ::-webkit-scrollbar-thumb:hover {
+    background: hsl(40 90% 45%);
+  }
+
+  .dark .site-theme {
+    scrollbar-color: hsl(0 0% 30%) hsl(0 0% 7%);
+  }
+
+  .dark .site-theme ::-webkit-scrollbar-track {
+    background: hsl(0 0% 7%);
+  }
+
+  .dark .site-theme ::-webkit-scrollbar-thumb {
+    background: hsl(0 0% 30%);
+    border: 2px solid hsl(0 0% 7%);
+  }
+
+  .dark .site-theme ::-webkit-scrollbar-thumb:hover {
     background: hsl(45 100% 72%);
   }
 }

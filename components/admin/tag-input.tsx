@@ -54,9 +54,9 @@ export function TagInput({
       {value.map((tag, index) => (
         <span
           key={`${tag}-${index}`}
-          className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground"
+          className="inline-flex max-w-full items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground"
         >
-          {tag}
+          <span className="min-w-0 break-words">{tag}</span>
           <button
             type="button"
             onClick={() => removeTag(index)}

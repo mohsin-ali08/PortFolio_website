@@ -33,14 +33,14 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-semibold">{project.title}</h3>
-        <p className="mt-2 flex-1 text-sm text-muted-foreground">
+        <h3 className="break-words text-lg font-semibold">{project.title}</h3>
+        <p className="mt-2 flex-1 break-words text-sm text-muted-foreground">
           {project.description}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2">
           {project.tech_stack.map((tech) => (
-            <Badge key={tech} variant="secondary">
+            <Badge key={tech} variant="secondary" className="max-w-full">
               {tech}
             </Badge>
           ))}

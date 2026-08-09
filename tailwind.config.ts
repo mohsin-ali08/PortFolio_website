@@ -56,6 +56,12 @@ const config: Config = {
           "system-ui",
           "sans-serif",
         ],
+        poppins: [
+          "var(--font-poppins)",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
         mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
       },
       fontSize: {

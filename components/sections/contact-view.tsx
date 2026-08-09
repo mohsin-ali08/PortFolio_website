@@ -69,8 +69,8 @@ export function ContactView({ profile }: { profile: Profile | null }) {
     <div className="space-y-6">
       {profile.location && (
         <FadeIn>
-          <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-            <MapPin className="size-4" />
+          <p className="inline-flex items-center gap-1.5 break-words text-sm text-muted-foreground">
+            <MapPin className="size-4 shrink-0" />
             {profile.location}
           </p>
         </FadeIn>

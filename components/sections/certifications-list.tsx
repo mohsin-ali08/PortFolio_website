@@ -17,14 +17,16 @@ export function CertificationsList({
       {certifications.map((item, index) => (
         <FadeIn key={item.id} delay={(index % 5) * 0.06}>
           <div className="relative flex gap-4">
-            <span className="relative mt-1.5 flex size-3 shrink-0 items-center justify-center rounded-full bg-primary ring-4 ring-background" />
-            <div className="card-surface flex-1 p-5">
+            <span className="bg-gold-gradient relative mt-1.5 flex size-3 shrink-0 items-center justify-center rounded-full ring-4 ring-background" />
+            <div className="card-surface min-w-0 flex-1 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-lg font-semibold">{item.title}</h3>
+                <h3 className="break-words text-lg font-semibold">
+                  {item.title}
+                </h3>
                 {item.date && <Badge variant="secondary">{item.date}</Badge>}
               </div>
               {item.issuer && (
-                <p className="mt-1 text-sm font-medium text-primary">
+                <p className="mt-1 break-words text-sm font-medium text-primary">
                   {item.issuer}
                 </p>
               )}
@@ -33,10 +35,10 @@ export function CertificationsList({
                   href={item.credential_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  className="mt-3 inline-flex max-w-full items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
                   View credential
-                  <ExternalLink className="size-4" />
+                  <ExternalLink className="size-4 shrink-0" />
                 </a>
               )}
             </div>

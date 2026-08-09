@@ -9,7 +9,7 @@ export function SectionHeading({ eyebrow, title }: SectionHeadingProps) {
       <p className="text-sm font-medium uppercase tracking-widest text-primary">
         {eyebrow}
       </p>
-      <h2 className="mt-2 text-section-title">{title}</h2>
+      <h2 className="mt-2 break-words text-section-title">{title}</h2>
     </div>
   );
 }

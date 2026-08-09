@@ -6,6 +6,8 @@ import { SectionHeading } from "@/components/section-heading";
 import { FadeIn } from "@/components/fade-in";
 import { EmptyState } from "@/components/empty-state";
 import { AboutProfile } from "@/components/sections/about-profile";
+import { SkillBars } from "@/components/sections/skill-bars";
+import { EducationExperience } from "@/components/sections/education-experience";
 import { AchievementsList } from "@/components/sections/achievements-list";
 import { CertificationsList } from "@/components/sections/certifications-list";
 
@@ -58,6 +60,20 @@ export default async function AboutPage() {
       <div className="mt-10">
         <AboutProfile profile={profile} />
       </div>
+
+      <section className="mt-16">
+        <FadeIn>
+          <SectionHeading eyebrow="Proficiency" title="My skills" />
+        </FadeIn>
+        <SkillBars />
+      </section>
+
+      <section className="mt-16">
+        <FadeIn>
+          <SectionHeading eyebrow="Journey" title="Education & Experience" />
+        </FadeIn>
+        <EducationExperience />
+      </section>
 
       <section className="mt-16">
         <FadeIn>

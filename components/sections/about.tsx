@@ -17,7 +17,7 @@ export function AboutPreview({ bio }: { bio: string | null }) {
       {bio ? (
         <>
           <FadeIn delay={0.1}>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-3xl break-words text-lg leading-relaxed text-muted-foreground">
               {bio}
             </p>
           </FadeIn>

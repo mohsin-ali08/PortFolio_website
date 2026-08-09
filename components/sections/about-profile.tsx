@@ -19,19 +19,23 @@ export function AboutProfile({ profile }: { profile: Profile | null }) {
 
   return (
     <FadeIn>
-      <div className="card-surface p-8 sm:p-10">
-        <h2 className="text-2xl font-bold tracking-tight">{profile.name}</h2>
+      <div className="card-surface max-w-full overflow-hidden p-8 sm:p-10">
+        <h2 className="break-words text-2xl font-bold tracking-tight">
+          {profile.name}
+        </h2>
         {profile.tagline && (
-          <p className="mt-1 font-medium text-primary">{profile.tagline}</p>
+          <p className="mt-1 break-words font-medium text-primary">
+            {profile.tagline}
+          </p>
         )}
         {profile.location && (
-          <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-            <MapPin className="size-4" />
+          <p className="mt-3 inline-flex items-center gap-1.5 break-words text-sm text-muted-foreground">
+            <MapPin className="size-4 shrink-0" />
             {profile.location}
           </p>
         )}
         {profile.bio && (
-          <p className="mt-4 leading-relaxed text-muted-foreground">
+          <p className="mt-4 break-words leading-relaxed text-muted-foreground">
             {profile.bio}
           </p>
         )}

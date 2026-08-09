@@ -21,7 +21,7 @@ export function Hero({ profile }: { profile: Profile | null }) {
   }
 
   return (
-    <section className="relative flex min-h-[80svh] items-center py-10">
+    <section className="relative flex items-center">
       <div className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
       <motion.div
         initial={{ opacity: 0, y: 32 }}
@@ -32,11 +32,13 @@ export function Hero({ profile }: { profile: Profile | null }) {
         <p className="text-sm font-medium uppercase tracking-widest text-primary">
           Hi, I&apos;m
         </p>
-        <h1 className="mt-3 text-display">{profile.name}</h1>
-        <p className="mt-4 text-xl font-medium text-muted-foreground">
+        <h1 className="mt-3 break-words text-display">{profile.name}</h1>
+        <p className="mt-4 break-words text-xl font-medium text-muted-foreground">
           {profile.tagline}
         </p>
-        <p className="mt-6 max-w-2xl text-muted-foreground">{profile.bio}</p>
+        <p className="mt-6 max-w-2xl break-words text-muted-foreground">
+          {profile.bio}
+        </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg" variant="gold">
             <Link href="/projects">
