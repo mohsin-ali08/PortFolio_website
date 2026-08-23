@@ -37,7 +37,7 @@ export function DesktopNav() {
   return (
     <nav
       aria-label="Main navigation"
-      className="absolute right-0 top-0 z-30 hidden items-center gap-1 rounded-bl-[20px] rounded-tr-[20px] border-b border-l border-border/60 px-6 py-2 shadow shadow-black/10  backdrop-blur-md md:flex"
+      className="absolute right-0 top-0 z-30 hidden items-center gap-1 rounded-bl-[20px] rounded-tr-[20px] border-b border-l  px-8 py-2 shadow shadow-black/10  backdrop-blur-md md:flex"
     >
       {navLinks.map((link) => (
         <Link
@@ -53,7 +53,7 @@ export function DesktopNav() {
           {link.label}
         </Link>
       ))}
-      <div className="ml-1 flex items-center border-l border-border/60 pl-2">
+      <div className="ml-1 flex items-center border-l  pl-2">
         <ThemeToggle />
       </div>
     </nav>
