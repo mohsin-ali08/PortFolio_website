@@ -20,9 +20,9 @@ export default async function SiteLayout({
         <div className="w-full lg:w-72 lg:shrink-0">
           <ProfileSidebar profile={profile} />
         </div>
-        <main className="card-surface relative mt-6 min-w-0 flex-1 lg:mt-0">
+        <main className="card-surface relative mt-6 min-w-0 flex-1 lg:mt-6 ">
           <DesktopNav />
-          <div className="p-5 sm:p-6 md:p-8 md:pt-24">{children}</div>
+          <div className="p-5 sm:p-6 md:p-8 md:pt-10">{children}</div>
         </main>
       </div>
       <Footer />

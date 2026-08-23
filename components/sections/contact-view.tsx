@@ -76,7 +76,7 @@ export function ContactView({ profile }: { profile: Profile | null }) {
         </FadeIn>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 py-6">
         {items.map((item, index) => (
           <FadeIn key={item.label} delay={(index % 2) * 0.08}>
             <a

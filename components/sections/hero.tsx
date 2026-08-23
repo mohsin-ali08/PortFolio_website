@@ -22,7 +22,7 @@ export function Hero({ profile }: { profile: Profile | null }) {
 
   return (
     <section className="relative flex items-center">
-      <div className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 rounded-full" />
       <motion.div
         initial={{ opacity: 0, y: 32 }}
         animate={{ opacity: 1, y: 0 }}
