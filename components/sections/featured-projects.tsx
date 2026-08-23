@@ -8,7 +8,7 @@ import type { Project } from "@/lib/types";
 
 export function FeaturedProjects({ projects }: { projects: Project[] }) {
   return (
-    <section className="scroll-mt-24 py-20">
+    <section className="scroll-mt-24 py-6">
       <FadeIn>
         <SectionHeading eyebrow="Projects" title="Featured Work" />
       </FadeIn>

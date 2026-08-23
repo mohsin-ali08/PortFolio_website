@@ -48,6 +48,7 @@ export function Navbar() {
                 />
               </Link>
 
+
               <div className="flex items-center gap-1">
                 {navLinks.map((link) => (
                   <Link

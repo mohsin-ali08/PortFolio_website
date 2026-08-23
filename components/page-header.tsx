@@ -6,7 +6,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
   return (
-    <header>
+    <header >
       {eyebrow && (
         <p className="text-sm font-medium uppercase tracking-widest text-primary">
           {eyebrow}
@@ -16,7 +16,7 @@ export function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
         {title}
       </h1>
       {description && (
-        <p className="mt-3 max-w-2xl break-words text-muted-foreground">
+        <p className="mt-3 max-w-2xl break-words text-muted-foreground ">
           {description}
         </p>
       )}

@@ -54,7 +54,7 @@ export function TechStack({ skills }: { skills: string[] }) {
 
   return (
     <FadeIn>
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="flex flex-wrap justify-center gap-3 py-6">
         {skills.map((skill) => {
           const Icon = getIcon(skill);
           return (

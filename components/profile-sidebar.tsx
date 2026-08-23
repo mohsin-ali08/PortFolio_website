@@ -62,7 +62,7 @@ export function ProfileSidebar({ profile }: { profile: Profile | null }) {
   );
 
   return (
-    <aside className="card-surface relative overflow-hidden lg:sticky lg:top-24">
+    <aside className="card-surface relative overflow-hidden lg:sticky lg:top-20">
       <div className="flex items-center gap-4 p-5 sm:gap-6 sm:p-6 lg:flex-col lg:gap-5 lg:text-center">
         <figure className="frame-gradient shrink-0 rounded-[20px] p-1 ring-1 ring-border/60 sm:rounded-[30px]">
           <Image

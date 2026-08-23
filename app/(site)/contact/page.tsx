@@ -33,7 +33,7 @@ export default async function ContactPage() {
     .maybeSingle();
 
   return (
-    <div>
+    <div >
       <FadeIn>
         <PageHeader
           eyebrow="Contact"
@@ -42,7 +42,7 @@ export default async function ContactPage() {
         />
       </FadeIn>
 
-      <div className="mt-10">
+      <div className="mt-10 ">
         <ContactView profile={profile} />
       </div>
     </div>
