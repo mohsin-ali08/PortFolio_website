@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/empty-state";
 
 export function AboutPreview({ bio }: { bio: string | null }) {
   return (
-    <section className="scroll-mt-24 py-20">
+    <section className="scroll-mt-24 py-6">
       <FadeIn>
         <SectionHeading eyebrow="About" title="A quick intro" />
       </FadeIn>

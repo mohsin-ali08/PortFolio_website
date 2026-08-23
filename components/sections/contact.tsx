@@ -22,7 +22,7 @@ export function ContactPreview({
   const hasContact = Boolean(email || githubUrl || linkedinUrl);
 
   return (
-    <section className="scroll-mt-24 py-20">
+    <section className="scroll-mt-24 ">
       <FadeIn>
         {!hasContact ? (
           <EmptyState

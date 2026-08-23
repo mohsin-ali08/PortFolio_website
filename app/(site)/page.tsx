@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Frontend developer specializing in modern web development with React, Next.js, and TypeScript.",
   openGraph: {
-    title: "Mohsin Ali — Frontend Developer",
+    title: "Mohsin Ali..",
     description:
       "Frontend developer specializing in modern web development with React, Next.js, and TypeScript.",
   },
