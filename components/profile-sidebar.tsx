@@ -107,8 +107,11 @@ export function ProfileSidebar({ profile }: { profile: Profile | null }) {
 
       <div
         className={cn(
-          "px-5 pb-5 sm:px-6 sm:pb-6",
-          !open && "hidden lg:block"
+          "overflow-hidden transition-[max-height,opacity,padding] duration-500 ease-in-out",
+          open
+            ? "max-h-[600px] opacity-100 px-5 pb-5 sm:px-6 sm:pb-6"
+            : "max-h-0 opacity-0 px-0 pb-0 sm:px-0 sm:pb-0 lg:max-h-[600px] lg:opacity-100 lg:px-5 lg:pb-5 lg:sm:px-6 lg:sm:pb-6",
+          !open && "lg:block"
         )}
       >
         <div className="mb-4 h-px bg-border/60" />

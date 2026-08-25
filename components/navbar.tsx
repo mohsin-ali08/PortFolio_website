@@ -72,7 +72,7 @@ export function MobileNav() {
       aria-label="Main navigation"
       className="fixed inset-x-0 bottom-0 z-50 md:hidden"
     >
-      <div className="mx-auto mb-4 flex w-[calc(100%-2rem)] max-w-sm items-center justify-around gap-1 rounded-2xl border border-border/60 bg-background/80 px-2 py-2 shadow-2xl shadow-black/30 backdrop-blur-md">
+      <div className="mx-auto flex w-full items-center justify-around gap-1 rounded-t-2xl border-x border-t border-border bg-gradient-to-b from-[hsl(45_70%_98%)] to-[hsl(45_55%_93%)] px-2 py-2 shadow-2xl shadow-black/30 backdrop-blur-md dark:from-[hsl(240_2%_15%)] dark:to-[hsl(240_2%_10%)]">
         {navLinks.map((link) => {
           const active = isActive(link.href);
           return (

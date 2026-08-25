@@ -29,16 +29,6 @@ export function Hero({ profile }: { profile: Profile | null }) {
         transition={{ duration: 0.7, ease: "easeOut" }}
         className="relative"
       >
-        <p className="text-sm font-medium uppercase tracking-widest text-primary">
-          Hi, I&apos;m
-        </p>
-        <h1 className="mt-3 break-words text-display">{profile.name}</h1>
-        <p className="mt-4 break-words text-xl font-medium text-muted-foreground">
-          {profile.tagline}
-        </p>
-        <p className="mt-6 max-w-2xl break-words text-muted-foreground">
-          {profile.bio}
-        </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg" variant="gold">
             <Link href="/projects">
@@ -47,11 +37,7 @@ export function Hero({ profile }: { profile: Profile | null }) {
             </Link>
           </Button>
           {profile.resume_url && (
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-            >
+            <Button asChild size="lg" variant="outline">
               <a
                 href={profile.resume_url}
                 target="_blank"
