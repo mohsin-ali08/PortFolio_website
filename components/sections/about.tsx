@@ -3,16 +3,12 @@
 import { motion } from "motion/react";
 import {
   Code2,
-  Database,
-  Layers3,
   Server,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
 import { FadeIn } from "@/components/fade-in";
 import { SectionHeading } from "@/components/section-heading";
-import { EmptyState } from "@/components/empty-state";
 
 const serviceCards = [
   {
