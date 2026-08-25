@@ -11,7 +11,9 @@ import { GithubIcon } from "@/components/brand-icons";
 import type { Project } from "@/lib/types";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const detailHref = project.slug ? `/projects/${project.slug}` : "/projects";
+  // Prefer the readable slug, but fall back to the id so the card still opens
+  // its detail page even before the slug column has been backfilled.
+  const detailHref = `/projects/${project.slug ?? project.id}`;
 
   return (
     <motion.article

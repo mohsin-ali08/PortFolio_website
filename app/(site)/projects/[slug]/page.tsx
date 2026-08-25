@@ -12,17 +12,41 @@ import { Button } from "@/components/ui/button";
 import { GithubIcon } from "@/components/brand-icons";
 import type { Project } from "@/lib/types";
 
+// A URL segment is either our readable slug or the raw project id (the fallback
+// used before the slug column is backfilled). Look up by slug first, then id.
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function fetchProject(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  slugOrId: string
+): Promise<Project | null> {
+  const bySlug = await supabase
+    .from("projects")
+    .select("*")
+    .eq("slug", slugOrId)
+    .maybeSingle();
+  if (bySlug.data) return bySlug.data as Project;
+
+  if (UUID_RE.test(slugOrId)) {
+    const byId = await supabase
+      .from("projects")
+      .select("*")
+      .eq("id", slugOrId)
+      .maybeSingle();
+    if (byId.data) return byId.data as Project;
+  }
+
+  return null;
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: { slug: string };
 }): Promise<Metadata> {
   const supabase = await createClient();
-  const { data } = await supabase
-    .from("projects")
-    .select("title, description")
-    .eq("slug", params.slug)
-    .maybeSingle();
+  const data = await fetchProject(supabase, params.slug);
 
   if (!data) {
     return { title: "Project not found" };
@@ -57,14 +81,7 @@ export default async function ProjectDetailPage({
   params: { slug: string };
 }) {
   const supabase = await createClient();
-
-  const { data } = await supabase
-    .from("projects")
-    .select("*")
-    .eq("slug", params.slug)
-    .maybeSingle();
-
-  const project = data as Project | null;
+  const project = await fetchProject(supabase, params.slug);
 
   if (!project) {
     return (
