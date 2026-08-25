@@ -23,6 +23,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [title, setTitle] = useState(project?.title ?? "");
+  const [slug, setSlug] = useState(project?.slug ?? "");
   const [description, setDescription] = useState(project?.description ?? "");
   const [techStack, setTechStack] = useState(project?.tech_stack ?? []);
   const [imageUrl, setImageUrl] = useState(project?.image_url ?? "");
@@ -70,6 +71,21 @@ export function ProjectForm({ project }: ProjectFormProps) {
             placeholder="e.g. Portfolio Website"
             required
           />
+        </div>
+
+        <div className="space-y-2 sm:col-span-2">
+          <Label htmlFor="slug">Slug</Label>
+          <Input
+            id="slug"
+            name="slug"
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            placeholder="auto-generated from title — e.g. inventory-dashboard"
+          />
+          <p className="text-xs text-muted-foreground">
+            Used in the project URL (/projects/&lt;slug&gt;). Leave blank to
+            generate it automatically from the title.
+          </p>
         </div>
 
         <div className="space-y-2 sm:col-span-2">

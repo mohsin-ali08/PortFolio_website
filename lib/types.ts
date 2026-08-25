@@ -14,6 +14,7 @@ export type Profile = {
 
 export type Project = {
   id: string;
+  slug: string | null;
   title: string;
   description: string;
   tech_stack: string[];
