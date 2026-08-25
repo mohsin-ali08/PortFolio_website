@@ -14,6 +14,8 @@ export function ProjectCard({ project }: { project: Project }) {
   // Prefer the readable slug, but fall back to the id so the card still opens
   // its detail page even before the slug column has been backfilled.
   const detailHref = `/projects/${project.slug ?? project.id}`;
+  const visibleTech = project.tech_stack.slice(0, 4);
+  const hiddenTechCount = project.tech_stack.length - visibleTech.length;
 
   return (
     <motion.article
@@ -37,20 +39,26 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="break-words text-lg font-semibold">{project.title}</h3>
-        {/* Clamp to 3 lines so every card keeps a consistent height regardless
-            of description length. */}
-        <p className="mt-2 line-clamp-3 break-words text-sm text-muted-foreground">
+      <div className="flex min-h-0 flex-1 flex-col p-5">
+        <h3 className="line-clamp-2 min-h-[3.5rem] break-words text-lg font-semibold leading-7">
+          {project.title}
+        </h3>
+        <p
+          title={project.description}
+          className="mt-2 line-clamp-2 min-h-[2.5rem] overflow-hidden break-words text-sm leading-5 text-muted-foreground"
+        >
           {project.description}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.tech_stack.map((tech) => (
+        <div className="mt-4 flex min-h-[3.25rem] flex-wrap content-start gap-2">
+          {visibleTech.map((tech) => (
             <Badge key={tech} variant="secondary" className="max-w-full">
               {tech}
             </Badge>
           ))}
+          {hiddenTechCount > 0 && (
+            <Badge variant="secondary">+{hiddenTechCount}</Badge>
+          )}
         </div>
 
         {/* Footer pinned to the bottom (mt-auto) so actions align across cards. */}
