@@ -76,24 +76,28 @@ export function ContactView({ profile }: { profile: Profile | null }) {
         </FadeIn>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 py-6 md:grid-cols-2">
         {items.map((item, index) => (
           <FadeIn key={item.label} delay={(index % 2) * 0.08}>
             <a
               href={item.href}
               target={item.external ? "_blank" : undefined}
               rel={item.external ? "noopener noreferrer" : undefined}
-              className="card-surface card-surface-hover group flex items-center gap-4 p-5"
+              className="card-surface card-surface-hover group flex h-full flex-col rounded-2xl p-5 text-left shadow-sm transition-all"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <item.icon className="size-5" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-muted-foreground">
-                  {item.label}
-                </p>
-                <p className="truncate font-medium">{item.value}</p>
+              <div className="flex items-center gap-3">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <item.icon className="size-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                    {item.label}
+                  </p>
+                </div>
               </div>
+              <p className="mt-3 break-words text-sm font-medium text-foreground">
+                {item.value}
+              </p>
             </a>
           </FadeIn>
         ))}

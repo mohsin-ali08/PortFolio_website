@@ -37,7 +37,7 @@ export function DesktopNav() {
   return (
     <nav
       aria-label="Main navigation"
-      className="absolute right-0 top-0 z-30 hidden items-center gap-1 rounded-bl-[20px] rounded-tr-[20px] border-b border-l border-border/60 bg-background/80 px-5 py-4 shadow-lg shadow-black/10 backdrop-blur-md md:flex"
+      className="absolute right-0 top-0 z-30 hidden items-center gap-1 rounded-bl-[20px] rounded-tr-[20px] border-b border-l  px-8 py-2 shadow shadow-black/10  backdrop-blur-md md:flex"
     >
       {navLinks.map((link) => (
         <Link
@@ -53,7 +53,7 @@ export function DesktopNav() {
           {link.label}
         </Link>
       ))}
-      <div className="ml-1 flex items-center border-l border-border/60 pl-2">
+      <div className="ml-1 flex items-center border-l  pl-2">
         <ThemeToggle />
       </div>
     </nav>
@@ -72,7 +72,7 @@ export function MobileNav() {
       aria-label="Main navigation"
       className="fixed inset-x-0 bottom-0 z-50 md:hidden"
     >
-      <div className="mx-auto mb-4 flex w-[calc(100%-2rem)] max-w-sm items-center justify-around gap-1 rounded-2xl border border-border/60 bg-background/80 px-2 py-2 shadow-2xl shadow-black/30 backdrop-blur-md">
+      <div className="mx-auto flex w-full items-center justify-around gap-1 rounded-t-2xl border-x border-t border-border bg-gradient-to-b from-[hsl(45_70%_98%)] to-[hsl(45_55%_93%)] px-2 py-2 shadow-2xl shadow-black/30 backdrop-blur-md dark:from-[hsl(240_2%_15%)] dark:to-[hsl(240_2%_10%)]">
         {navLinks.map((link) => {
           const active = isActive(link.href);
           return (
@@ -96,7 +96,9 @@ export function MobileNav() {
             </Link>
           );
         })}
+        <div className="items-center border-l  pl-2">
         <ThemeToggle />
+      </div>
       </div>
     </nav>
   );

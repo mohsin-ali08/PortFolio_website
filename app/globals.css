@@ -310,47 +310,89 @@
   }
 }
 
-/* Custom scrollbar — large desktop */
-@media (min-width: 1250px) {
-  .site-theme {
-    scrollbar-color: hsl(0 0% 75%) hsl(0 0% 95%);
-  }
+/* ------------------------------------------------------------------ */
+/* Custom scrollbar — global (every page), matches the site accent.    */
+/* Firefox  : scrollbar-width + scrollbar-color.                       */
+/* Chromium/Safari: ::-webkit-scrollbar pseudo-elements.               */
+/* Browsers without support keep the default scrollbar (no breakage).  */
+/* ------------------------------------------------------------------ */
 
-  .site-theme ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
+/* Base (light) — public site gold accent */
+html {
+  scrollbar-width: thin; /* slim */
+  scrollbar-color: hsl(40 90% 65%) hsl(45 60% 95%); /* thumb track */
+}
 
-  .site-theme ::-webkit-scrollbar-track {
-    background: hsl(0 0% 95%);
-  }
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
 
-  .site-theme ::-webkit-scrollbar-thumb {
-    background: hsl(0 0% 75%);
-    border-radius: 9999px;
-    border: 2px solid hsl(0 0% 95%);
-  }
+html::-webkit-scrollbar-track {
+  background: hsl(45 60% 95%);
+}
 
-  .site-theme ::-webkit-scrollbar-thumb:hover {
-    background: hsl(40 90% 45%);
-  }
+html::-webkit-scrollbar-thumb {
+  background: hsl(40 90% 65%);
+  border-radius: 9999px;
+  border: 2px solid hsl(45 60% 95%);
+}
 
-  .dark .site-theme {
-    scrollbar-color: hsl(0 0% 30%) hsl(0 0% 7%);
-  }
+html::-webkit-scrollbar-thumb:hover {
+  background: hsl(35 90% 58%);
+}
 
-  .dark .site-theme ::-webkit-scrollbar-track {
-    background: hsl(0 0% 7%);
-  }
+html::-webkit-scrollbar-corner {
+  background: hsl(45 60% 95%);
+}
 
-  .dark .site-theme ::-webkit-scrollbar-thumb {
-    background: hsl(0 0% 30%);
-    border: 2px solid hsl(0 0% 7%);
-  }
+/* Dark — public site gold accent (brighter) */
+html.dark,
+.dark html {
+  scrollbar-color: hsl(240 1% 25%) hsl(0 0% 10%);
+}
 
-  .dark .site-theme ::-webkit-scrollbar-thumb:hover {
-    background: hsl(45 100% 72%);
-  }
+html.dark::-webkit-scrollbar-track,
+.dark html::-webkit-scrollbar-track {
+  background: hsl(0 0% 10%);
+}
+
+html.dark::-webkit-scrollbar-thumb,
+.dark html::-webkit-scrollbar-thumb {
+  background: hsl(240 1% 25%);
+  border-color: hsl(0 0% 10%);
+}
+
+html.dark::-webkit-scrollbar-thumb:hover,
+.dark html::-webkit-scrollbar-thumb:hover {
+  background: hsl(240 2% 34%);
+}
+
+html.dark::-webkit-scrollbar-corner,
+.dark html::-webkit-scrollbar-corner {
+  background: hsl(0 0% 10%);
+}
+
+/* Admin panel — blue accent (always light) */
+html:has(.admin-theme) {
+  scrollbar-color: hsl(210 100% 40%) hsl(0 0% 94%);
+}
+
+html:has(.admin-theme)::-webkit-scrollbar-track {
+  background: hsl(0 0% 94%);
+}
+
+html:has(.admin-theme)::-webkit-scrollbar-thumb {
+  background: hsl(210 100% 40%);
+  border-color: hsl(0 0% 94%);
+}
+
+html:has(.admin-theme)::-webkit-scrollbar-thumb:hover {
+  background: hsl(210 100% 45%);
+}
+
+html:has(.admin-theme)::-webkit-scrollbar-corner {
+  background: hsl(0 0% 94%);
 }
 
 /*

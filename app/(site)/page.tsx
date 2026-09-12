@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Hero } from "@/components/sections/hero";
 import { TechStack } from "@/components/sections/tech-stack";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
-import { AboutPreview } from "@/components/sections/about";
+import { AboutPreview, WhatImDoing } from "@/components/sections/about";
 import { ContactPreview } from "@/components/sections/contact";
 
 export const metadata: Metadata = {
@@ -31,10 +31,11 @@ export default async function Home() {
 
   return (
     <>
+      <AboutPreview bio={profile?.bio} tagline={profile?.tagline} />
       <Hero profile={profile} />
+      <WhatImDoing />
       <TechStack skills={profile?.skills ?? []} />
       <FeaturedProjects projects={featuredProjects ?? []} />
-      <AboutPreview bio={profile?.bio} />
       <ContactPreview
         email={profile?.email}
         githubUrl={profile?.github_url}

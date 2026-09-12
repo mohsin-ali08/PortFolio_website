@@ -16,13 +16,13 @@ export default async function SiteLayout({
 
   return (
     <div className="site-theme flex min-h-screen flex-col">
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-28 pt-4 sm:px-6 md:pb-16 lg:flex-row lg:gap-10 lg:px-8 xl:max-w-7xl">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-10 pt-4 sm:px-6 md:pb-6 lg:flex-row lg:gap-8 lg:px-8 xl:max-w-7xl">
         <div className="w-full lg:w-72 lg:shrink-0">
           <ProfileSidebar profile={profile} />
         </div>
-        <main className="card-surface relative mt-6 min-w-0 flex-1 lg:mt-0">
+        <main className="card-surface relative mt-6 min-w-0 flex-1 lg:mt-6 ">
           <DesktopNav />
-          <div className="p-5 sm:p-6 md:p-8 md:pt-24">{children}</div>
+          <div className="p-5 sm:p-6 md:p-8 md:pt-10">{children}</div>
         </main>
       </div>
       <Footer />

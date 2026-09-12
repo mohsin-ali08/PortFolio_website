@@ -1,6 +1,7 @@
 export type Profile = {
   id: string;
   name: string;
+  avatar_url: string | null;
   tagline: string | null;
   bio: string | null;
   location: string | null;
@@ -14,6 +15,7 @@ export type Profile = {
 
 export type Project = {
   id: string;
+  slug: string | null;
   title: string;
   description: string;
   tech_stack: string[];

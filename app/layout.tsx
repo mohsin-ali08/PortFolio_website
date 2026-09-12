@@ -26,7 +26,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const siteTitle = "Mohsin Ali — Frontend Developer";
+const siteTitle = "Mohsin Ali";
 const siteDescription =
   "Portfolio of Mohsin Ali, a frontend developer building clean, modern web experiences.";
 

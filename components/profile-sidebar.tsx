@@ -30,6 +30,7 @@ export function ProfileSidebar({ profile }: { profile: Profile | null }) {
 
   const name = (profile?.name ?? FALLBACK.name).toUpperCase();
   const tagline = profile?.tagline ?? FALLBACK.tagline;
+  const avatarUrl = profile?.avatar_url ?? "/ProfileImg.jpeg";
 
   const contacts: ContactItem[] = [
     {
@@ -62,11 +63,11 @@ export function ProfileSidebar({ profile }: { profile: Profile | null }) {
   );
 
   return (
-    <aside className="card-surface relative overflow-hidden lg:sticky lg:top-20">
+    <aside className="card-surface relative overflow-hidden lg:sticky lg:top-10">
       <div className="flex items-center gap-4 p-5 sm:gap-6 sm:p-6 lg:flex-col lg:gap-5 lg:text-center">
         <figure className="frame-gradient shrink-0 rounded-[20px] p-1 ring-1 ring-border/60 sm:rounded-[30px]">
           <Image
-            src="/my-avatar.png"
+            src={avatarUrl}
             alt={`${name} avatar`}
             width={150}
             height={150}
@@ -107,8 +108,11 @@ export function ProfileSidebar({ profile }: { profile: Profile | null }) {
 
       <div
         className={cn(
-          "px-5 pb-5 sm:px-6 sm:pb-6",
-          !open && "hidden lg:block"
+          "overflow-hidden transition-[max-height,opacity,padding] duration-500 ease-in-out",
+          open
+            ? "max-h-[600px] opacity-100 px-5 pb-5 sm:px-6 sm:pb-6"
+            : "max-h-0 opacity-0 px-0 pb-0 sm:px-0 sm:pb-0 lg:max-h-[600px] lg:opacity-100 lg:px-5 lg:pb-5 lg:sm:px-6 lg:sm:pb-6",
+          !open && "lg:block"
         )}
       >
         <div className="mb-4 h-px bg-border/60" />

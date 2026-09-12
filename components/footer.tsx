@@ -23,7 +23,7 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/60 py-8">
+    <footer className="border-t border-border/60 pb-28 md:py-4 ">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 xl:max-w-7xl md:flex-row">
         <p className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} Mohsin. All rights reserved.
