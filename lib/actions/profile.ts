@@ -32,6 +32,7 @@ export async function updateProfile(
 
   const payload = {
     name: name.trim(),
+    avatar_url: String(formData.get("avatar_url") ?? "").trim() || null,
     tagline: String(formData.get("tagline") ?? "").trim() || null,
     bio: String(formData.get("bio") ?? "").trim() || null,
     location: String(formData.get("location") ?? "").trim() || null,

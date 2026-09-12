@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { TagInput } from "@/components/admin/tag-input";
+import { ImageUpload } from "@/components/admin/image-upload";
 import { updateProfile } from "@/lib/actions/profile";
 import type { Profile } from "@/lib/types";
 
@@ -22,6 +23,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
   const [isPending, startTransition] = useTransition();
 
   const [name, setName] = useState(profile?.name ?? "");
+  const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url ?? "");
   const [tagline, setTagline] = useState(profile?.tagline ?? "");
   const [bio, setBio] = useState(profile?.bio ?? "");
   const [location, setLocation] = useState(profile?.location ?? "");
@@ -67,6 +69,12 @@ export function ProfileForm({ profile }: ProfileFormProps) {
             placeholder="Your full name"
             required
           />
+        </div>
+
+        <div className="space-y-2 sm:col-span-2">
+          <Label>Profile Picture</Label>
+          <ImageUpload value={avatarUrl} onChange={setAvatarUrl} />
+          <input type="hidden" name="avatar_url" value={avatarUrl} />
         </div>
 
         <div className="space-y-2 sm:col-span-2">

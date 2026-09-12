@@ -96,7 +96,9 @@ export function MobileNav() {
             </Link>
           );
         })}
+        <div className="items-center border-l  pl-2">
         <ThemeToggle />
+      </div>
       </div>
     </nav>
   );

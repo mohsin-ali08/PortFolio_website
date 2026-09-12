@@ -30,6 +30,7 @@ export function ProfileSidebar({ profile }: { profile: Profile | null }) {
 
   const name = (profile?.name ?? FALLBACK.name).toUpperCase();
   const tagline = profile?.tagline ?? FALLBACK.tagline;
+  const avatarUrl = profile?.avatar_url ?? "/ProfileImg.jpeg";
 
   const contacts: ContactItem[] = [
     {
@@ -66,7 +67,7 @@ export function ProfileSidebar({ profile }: { profile: Profile | null }) {
       <div className="flex items-center gap-4 p-5 sm:gap-6 sm:p-6 lg:flex-col lg:gap-5 lg:text-center">
         <figure className="frame-gradient shrink-0 rounded-[20px] p-1 ring-1 ring-border/60 sm:rounded-[30px]">
           <Image
-            src="/my-avatar.png"
+            src={avatarUrl}
             alt={`${name} avatar`}
             width={150}
             height={150}
