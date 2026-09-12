@@ -101,7 +101,7 @@ Run the SQL in [`docs` / the SQL editor](https://supabase.com/dashboard) to crea
 
 Add your live URL here after deploying:
 
-**[https://your-portfolio.vercel.app](https://your-portfolio.vercel.app)**
+**[https://your-portfolio.vercel.app](https://mohsinali08.vercel.app/)**
 
 ## 👤 Author
 
